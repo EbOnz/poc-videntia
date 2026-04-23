@@ -1,0 +1,41 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+    container_name: videntia_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: videntia_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # This is the database that will store the embeddings
+  # remove it if you have your own database
+  # db:
+  #   image: pgvector/pgvector:pg16
+  #   container_name: videntia_db
+  #   environment:
+  #     POSTGRES_USER: videntia
+  #     POSTGRES_PASSWORD: YOUR_PASSWORD_HERE
+  #     POSTGRES_DB: face_people
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  pgdata:
